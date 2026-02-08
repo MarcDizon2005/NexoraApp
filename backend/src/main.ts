@@ -40,12 +40,17 @@ async function bootstrap() {
   app.use(cookieParser());
 
   // CORS
+  const allowedOrigins = [
+    'http://localhost:5173',
+    'http://localhost:8081',
+    'http://localhost:8082',
+    process.env.FRONTEND_URL,
+  ].filter(Boolean);
+
   app.enableCors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: allowedOrigins,
     credentials: true,
   });
-
-  // Global prefix
   app.setGlobalPrefix('api');
 
   await app.listen(3000);

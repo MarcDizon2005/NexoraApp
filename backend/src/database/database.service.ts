@@ -16,6 +16,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
       idleTimeoutMillis: this.configService.get('database.idleTimeout'),
       connectionTimeoutMillis: this.configService.get(
         'database.connectionTimeout',
+        
       ),
     });
 
